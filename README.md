@@ -37,16 +37,16 @@ deterministic, seeded fixture set for a fictional specialty coffee brand
 
 This was the interesting part. The mapping that formed in my head:
 
-| I reached for... | Ember gave me... |
-| --- | --- |
-| `useState` | `@tracked` fields |
-| `useMemo` / derived state | plain native getters (no dependency arrays, autotracking figures it out) |
-| Props | `@args` (immutable by convention, which I like) |
-| Context / DI containers | services (`@service rankData`), app-wide reactive state with zero boilerplate |
-| React Router config | `Router.map` + route classes with `model()` hooks: routing is the framework's spine, not a library bolted on |
-| `useEffect` for DOM work | modifiers (`ember-modifier`), scoped to the element, no cleanup footguns |
-| JSX | `<template>` tags in `.gjs` files: imports are real ES modules, strict scope, no magic globals |
-| Testing Library | `@ember/test-helpers` + `qunit-dom` (`render(<template>...)`, `click()`, semantic assertions) |
+| I reached for...          | Ember gave me...                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `useState`                | `@tracked` fields                                                                                            |
+| `useMemo` / derived state | plain native getters (no dependency arrays, autotracking figures it out)                                     |
+| Props                     | `@args` (immutable by convention, which I like)                                                              |
+| Context / DI containers   | services (`@service rankData`), app-wide reactive state with zero boilerplate                                |
+| React Router config       | `Router.map` + route classes with `model()` hooks: routing is the framework's spine, not a library bolted on |
+| `useEffect` for DOM work  | modifiers (`ember-modifier`), scoped to the element, no cleanup footguns                                     |
+| JSX                       | `<template>` tags in `.gjs` files: imports are real ES modules, strict scope, no magic globals               |
+| Testing Library           | `@ember/test-helpers` + `qunit-dom` (`render(<template>...)`, `click()`, semantic assertions)                |
 
 Things that genuinely surprised me:
 
