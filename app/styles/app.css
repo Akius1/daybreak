@@ -1,1 +1,539 @@
-/* Ember supports plain CSS out of the box. More info: https://cli.emberjs.com/release/advanced-use/stylesheets/ */
+/* Daybreak — dark-first UI. Token names and values follow a validated
+   dark-surface dataviz palette; the whole app is written against roles,
+   not raw hex. */
+
+:root {
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --surface-raised: #222221;
+  --ink: #fff;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --grid: #2c2c2a;
+  --baseline: #383835;
+  --border: rgb(255 255 255 / 10%);
+  --series-1: #3987e5; /* blue — primary series */
+  --series-2: #199e70; /* aqua */
+  --series-3: #c98500; /* yellow */
+  --series-4: #008300; /* green */
+  --good: #0ca30c;
+  --bad: #d03b3b;
+  --accent: #3987e5;
+  --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.site-header__mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.site-header__mark:hover {
+  text-decoration: none;
+}
+
+.site-header__domain {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+.site-header__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.site-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* Toolbar / range picker */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.toolbar__title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.range-picker {
+  margin-left: auto;
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.range-picker__option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.range-picker__option:hover {
+  color: var(--ink);
+}
+
+.range-picker__option[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Stat tiles */
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-tile__label {
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+.stat-tile__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.stat-tile__value {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.stat-tile__trend {
+  margin-top: 8px;
+}
+
+.delta {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta--good {
+  color: var(--good);
+}
+
+.delta--bad {
+  color: var(--bad);
+}
+
+.delta--flat {
+  color: var(--ink-muted);
+}
+
+/* Cards */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.card__subtitle {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* Keyword table */
+
+.keyword-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.keyword-table th {
+  text-align: left;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--baseline);
+  white-space: nowrap;
+}
+
+.keyword-table th.is-numeric,
+.keyword-table td.is-numeric {
+  text-align: right;
+}
+
+.keyword-table__sort {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.keyword-table__sort:hover {
+  color: var(--ink);
+}
+
+th[aria-sort="ascending"] .keyword-table__sort,
+th[aria-sort="descending"] .keyword-table__sort {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.keyword-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--grid);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.keyword-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.keyword-table tbody tr:hover td {
+  background: rgb(255 255 255 / 3%);
+}
+
+.keyword-table__phrase {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.keyword-table__phrase:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.keyword-table__url {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.keyword-table__position {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ai-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-right: 8px;
+}
+
+.ai-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--baseline);
+}
+
+.ai-dot.is-active-chatgpt {
+  background: var(--series-1);
+}
+
+.ai-dot.is-active-claude {
+  background: var(--series-2);
+}
+
+.ai-dot.is-active-gemini {
+  background: var(--series-3);
+}
+
+.ai-dot.is-active-perplexity {
+  background: var(--series-4);
+}
+
+/* Keyword detail */
+
+.detail-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.detail-header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.detail-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.detail-meta strong {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.back-link {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+/* Position chart */
+
+.position-chart {
+  position: relative;
+}
+
+.position-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: none;
+}
+
+.position-chart svg:focus-visible {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  min-width: 132px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  z-index: 2;
+}
+
+.chart-tooltip__value {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.chart-tooltip__date {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.chart-tooltip__ai {
+  margin-top: 6px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.chart-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* AI visibility panel */
+
+.ai-panel__row {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.ai-panel__platform {
+  color: var(--ink-secondary);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-meter {
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ai-meter__fill {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Track is a faint step of the same hue as its fill, so the whole bar
+   reads as one meter. */
+.ai-meter--chatgpt {
+  background: rgb(57 135 229 / 16%);
+}
+
+.ai-meter--chatgpt .ai-meter__fill {
+  background: var(--series-1);
+}
+
+.ai-meter--claude {
+  background: rgb(25 158 112 / 16%);
+}
+
+.ai-meter--claude .ai-meter__fill {
+  background: var(--series-2);
+}
+
+.ai-meter--gemini {
+  background: rgb(201 133 0 / 16%);
+}
+
+.ai-meter--gemini .ai-meter__fill {
+  background: var(--series-3);
+}
+
+.ai-meter--perplexity {
+  background: rgb(0 131 0 / 16%);
+}
+
+.ai-meter--perplexity .ai-meter__fill {
+  background: var(--series-4);
+}
+
+.ai-panel__rate {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-panel__days {
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+/* Utility */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width <= 720px) {
+  .keyword-table__hide-sm {
+    display: none;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}

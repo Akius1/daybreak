@@ -27,7 +27,8 @@
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "start": "vite",
-    "test": "vite build --mode development && ember test --path dist"
+    "test": "vite build --mode development && ember test --path dist",
+    "postinstall": "patch-package"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -73,6 +74,7 @@
     "eslint-plugin-qunit": "^8.2.6",
     "eslint-plugin-warp-drive": "^5.8.2",
     "globals": "^16.5.0",
+    "patch-package": "^8.0.1",
     "prettier": "^3.8.4",
     "prettier-plugin-ember-template-tag": "^2.1.6",
     "qunit": "^2.26.0",
