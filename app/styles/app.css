@@ -1,4 +1,4 @@
-/* Daybreak — dark-first UI. Token names and values follow a validated
+/* Daybreak: dark-first UI. Token names and values follow a validated
    dark-surface dataviz palette; the whole app is written against roles,
    not raw hex. */
 
@@ -12,7 +12,7 @@
   --grid: #2c2c2a;
   --baseline: #383835;
   --border: rgb(255 255 255 / 10%);
-  --series-1: #3987e5; /* blue — primary series */
+  --series-1: #3987e5; /* blue, primary series */
   --series-2: #199e70; /* aqua */
   --series-3: #c98500; /* yellow */
   --series-4: #008300; /* green */

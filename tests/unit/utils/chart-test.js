@@ -52,7 +52,7 @@ module('Unit | Utility | chart', function () {
       assert.true(high.y < low.y);
     });
 
-    test('with invert, lower values render higher — rank position 1 belongs at the top', function (assert) {
+    test('with invert, lower values render higher: rank position 1 belongs at the top', function (assert) {
       const [worse, better] = seriesPoints([10, 1], {
         width: 100,
         height: 40,

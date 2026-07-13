@@ -48,7 +48,7 @@ module('Integration | Component | sparkline', function (hooks) {
     );
   });
 
-  test('is hidden from assistive tech — the surrounding table carries the values', async function (assert) {
+  test('is hidden from assistive tech: the surrounding table carries the values', async function (assert) {
     const values = [1, 2];
 
     await render(<template><Sparkline @values={{values}} /></template>);

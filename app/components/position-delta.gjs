@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 
 // Rank-position change badge. The delta convention is
 // `start - current`, so a POSITIVE delta means the keyword moved toward
-// position 1 — an improvement — and renders green with an up arrow.
+// position 1 (an improvement) and renders green with an up arrow.
 export default class PositionDelta extends Component {
   get tone() {
     if (this.args.delta > 0) {

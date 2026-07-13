@@ -1,9 +1,9 @@
 # Daybreak
 
-A rank-tracking and AI-visibility dashboard built in **Ember** — what Nightwatch
+A rank-tracking and AI-visibility dashboard built in **Ember**: what Nightwatch
 monitors overnight, you review at daybreak.
 
-**Live demo:** https://daybreak-ember.vercel.app *(placeholder — update after deploy)*
+**Live demo:** https://daybreak-eight-theta.vercel.app/
 
 ## Why this exists
 
@@ -11,7 +11,7 @@ I'm a React/TypeScript engineer applying to [Nightwatch](https://nightwatch.io).
 Their front-end role asks for "solid knowledge of Ember.js or exceptional
 willingness to learn it." Claiming willingness is cheap, so this repo is the
 evidence instead: my first Ember application, built in a few days, in the shape
-of the product Nightwatch actually makes — a dark dashboard of keyword
+of the product Nightwatch actually makes: a dark dashboard of keyword
 positions, hand-rolled SVG sparklines, an interactive position-history chart,
 and per-platform AI citation tracking (ChatGPT, Claude, Gemini, Perplexity).
 
@@ -40,13 +40,13 @@ This was the interesting part. The mapping that formed in my head:
 | I reached for... | Ember gave me... |
 | --- | --- |
 | `useState` | `@tracked` fields |
-| `useMemo` / derived state | plain native getters — no dependency arrays, autotracking figures it out |
+| `useMemo` / derived state | plain native getters (no dependency arrays, autotracking figures it out) |
 | Props | `@args` (immutable by convention, which I like) |
-| Context / DI containers | services (`@service rankData`) — app-wide reactive state with zero boilerplate |
-| React Router config | `Router.map` + route classes with `model()` hooks — routing is the framework's spine, not a library bolted on |
-| `useEffect` for DOM work | modifiers (`ember-modifier`) — scoped to the element, no cleanup footguns |
-| JSX | `<template>` tags in `.gjs` files — imports are real ES modules, strict scope, no magic globals |
-| Testing Library | `@ember/test-helpers` + `qunit-dom` — `render(<template>...)`, `click()`, semantic assertions |
+| Context / DI containers | services (`@service rankData`), app-wide reactive state with zero boilerplate |
+| React Router config | `Router.map` + route classes with `model()` hooks: routing is the framework's spine, not a library bolted on |
+| `useEffect` for DOM work | modifiers (`ember-modifier`), scoped to the element, no cleanup footguns |
+| JSX | `<template>` tags in `.gjs` files: imports are real ES modules, strict scope, no magic globals |
+| Testing Library | `@ember/test-helpers` + `qunit-dom` (`render(<template>...)`, `click()`, semantic assertions) |
 
 Things that genuinely surprised me:
 

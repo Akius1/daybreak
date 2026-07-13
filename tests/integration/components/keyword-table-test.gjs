@@ -72,7 +72,7 @@ module('Integration | Component | keyword-table', function (hooks) {
     assert.deepEqual(
       phrasesIn(this.element),
       ['bravo keyword', 'alpha keyword', 'charlie keyword'],
-      'position sorts ascending first — best rank on top',
+      'position sorts ascending first, best rank on top',
     );
 
     await click(positionHeader);
